@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grandi Compositori</title>
+    <!-- Carica il font Inter da Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Carica Tailwind CSS dal CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Personalizzazione del tema Tailwind */
+        :root {
+            --tw-bg-color: #1a202c;
+            --tw-text-color: #f7fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--tw-bg-color);
+            color: var(--tw-text-color);
+            line-height: 1.6;
+        }
+
+        /* Stili aggiuntivi per una migliore esperienza mobile */
+        .scollable-container {
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Nasconde la scrollbar in Firefox */
+            -ms-overflow-style: none;  /* Nasconde la scrollbar in Internet Explorer e Edge */
+        }
+        .scollable-container::-webkit-scrollbar {
+            display: none; /* Nasconde la scrollbar in Chrome, Safari e Opera */
+        }
+
+        /* Stili per la modale di biografia */
+        .modal {
+            display: none; /* Nascondi di default */
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal.is-visible {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            position: relative;
+            background-color: #2d3748;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            color: #e2e8f0;
+        }
+        .close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+            color: #cbd5e1;
+        }
+        .close-button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex items-center justify-center p-4 md:p-8">
+
+    <!-- Contenitore principale che riempie quasi tutto lo schermo -->
+    <div class="scollable-container w-full max-w-lg min-h-screen bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-10 flex flex-col items-center overflow-y-auto">
+
+        <!-- Titolo principale dell'applicazione -->
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-6 text-yellow-400 drop-shadow-md">
+            Grandi Compositori
+        </h1>
+        
+        <!-- Sezione Barocco -->
+        <div class="w-full bg-gray-700 p-6 rounded-xl shadow-lg mb-6">
+            <h2 class="text-2xl font-bold mb-4 text-white text-center">Barocco</h2>
+            <ul class="space-y-3 text-center">
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Johann Sebastian Bach">Johann Sebastian Bach</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Georg Friedrich Händel">Georg Friedrich Händel</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Antonio Vivaldi">Antonio Vivaldi</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Claudio Monteverdi">Claudio Monteverdi</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Henry Purcell">Henry Purcell</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Georg Philipp Telemann">Georg Philipp Telemann</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Arcangelo Corelli">Arcangelo Corelli</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Domenico Scarlatti">Domenico Scarlatti</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Dietrich Buxtehude">Dietrich Buxtehude</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Johann Pachelbel">Johann Pachelbel</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Tomaso Albinoni">Tomaso Albinoni</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Jean-Philippe Rameau">Jean-Philippe Rameau</li>
+            </ul>
+        </div>
+
+        <!-- Sezione Classicismo -->
+        <div class="w-full bg-gray-700 p-6 rounded-xl shadow-lg mb-6">
+            <h2 class="text-2xl font-bold mb-4 text-white text-center">Classicismo</h2>
+            <ul class="space-y-3 text-center">
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Wolfgang Amadeus Mozart">Wolfgang Amadeus Mozart</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Ludwig van Beethoven">Ludwig van Beethoven</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Joseph Haydn">Joseph Haydn</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Christoph Willibald Gluck">Christoph Willibald Gluck</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Luigi Boccherini">Luigi Boccherini</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Antonio Salieri">Antonio Salieri</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Carl Philipp Emanuel Bach">Carl Philipp Emanuel Bach</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Johann Christian Bach">Johann Christian Bach</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Domenico Cimarosa">Domenico Cimarosa</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Muzio Clementi">Muzio Clementi</li>
+            </ul>
+        </div>
+
+        <!-- Sezione Romanticismo -->
+        <div class="w-full bg-gray-700 p-6 rounded-xl shadow-lg mb-6">
+            <h2 class="text-2xl font-bold mb-4 text-white text-center">Romanticismo</h2>
+            <ul class="space-y-3 text-center">
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Piotr Tchaikovsky">Piotr Tchaikovsky</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Frédéric Chopin">Frédéric Chopin</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Johannes Brahms">Johannes Brahms</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Richard Wagner">Richard Wagner</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Giuseppe Verdi">Giuseppe Verdi</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Franz Liszt">Franz Liszt</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Franz Schubert">Franz Schubert</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Robert Schumann">Robert Schumann</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Hector Berlioz">Hector Berlioz</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Felix Mendelssohn">Felix Mendelssohn</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Giacomo Puccini">Giacomo Puccini</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Antonin Dvorak">Antonin Dvorak</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Gustav Mahler">Gustav Mahler</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Richard Strauss">Richard Strauss</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Anton Bruckner">Anton Bruckner</li>
+            </ul>
+        </div>
+
+        <!-- Sezione '900 (fino al 1950 circa) -->
+        <div class="w-full bg-gray-700 p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold mb-4 text-white text-center">Novecento (fino al 1950)</h2>
+            <ul class="space-y-3 text-center">
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Nino Rota">Nino Rota</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Claude Debussy">Claude Debussy</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Igor Stravinsky">Igor Stravinsky</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Maurice Ravel">Maurice Ravel</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Arnold Schoenberg">Arnold Schoenberg</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Béla Bartók">Béla Bartók</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Dmitri Shostakovich">Dmitri Shostakovich</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Sergej Prokofiev">Sergej Prokofiev</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Erik Satie">Erik Satie</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Sergej Rachmaninov">Sergej Rachmaninov</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Jean Sibelius">Jean Sibelius</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="George Gershwin">George Gershwin</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Charles Ives">Charles Ives</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Edward Elgar">Edward Elgar</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Benjamin Britten">Benjamin Britten</li>
+                <li class="p-3 bg-gray-600 rounded-lg transition-transform transform hover:scale-105 hover:cursor-pointer" data-composer="Aaron Copland">Aaron Copland</li>
+            </ul>
+        </div>
+        
+    </div>
+
+    <!-- Modale per la biografia del compositore -->
+    <div id="biography-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-modal" class="close-button">&times;</span>
+            <h3 id="modal-title" class="text-3xl font-bold mb-4"></h3>
+            <p id="modal-body" class="text-sm md:text-base text-gray-300 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- Script JavaScript per gestire la logica e la modale -->
+    <script>
+        // Mappa dei compositori e delle loro biografie
+        // NOTA: queste biografie sono brevi estratti per rendere l'app autonoma.
+        // In una versione completa, si userebbe un'API per recuperare i dati in tempo reale.
+        const composerBiographies = {
+            "Johann Sebastian Bach": "Il compositore tedesco Johann Sebastian Bach (1685-1750) è stato un organista, clavicembalista e violinista del periodo barocco. È universalmente considerato uno dei più grandi geni della storia della musica classica per la sua profonda maestria nel contrappunto e nella fuga.",
+            "Georg Friedrich Händel": "Il compositore tedesco naturalizzato britannico Georg Friedrich Händel (1685-1759) è stato noto soprattutto per le sue opere, oratori e musica strumentale. Il suo oratorio 'Il Messia' è una delle sue opere più celebri e popolari.",
+            "Antonio Vivaldi": "Il compositore, violinista e sacerdote italiano Antonio Vivaldi (1678-1741) è stato una figura del tardo Barocco. È famoso per i suoi concerti, in particolare 'Le quattro stagioni', che sono tra i pezzi più eseguiti del repertorio classico.",
+            "Claudio Monteverdi": "Il compositore, gambista e cantore italiano Claudio Monteverdi (1567-1643) è stato una figura chiave nella transizione dalla musica rinascimentale a quella barocca. Viene spesso considerato il padre dell'opera moderna.",
+            "Henry Purcell": "Il compositore barocco inglese Henry Purcell (1659-1695) è stato considerato il più grande del suo tempo. La sua opera più famosa, 'Didone ed Enea', è un capolavoro della musica barocca inglese.",
+            "Georg Philipp Telemann": "Il prolifico compositore tedesco Georg Philipp Telemann (1681-1767) ha visto la sua musica molto popolare ai suoi tempi. Scrisse in quasi tutti i generi musicali e influenzò molti contemporanei, incluso Bach.",
+            "Arcangelo Corelli": "Il compositore e violinista italiano Arcangelo Corelli (1653-1713) è stato una figura del Barocco. È considerato uno dei massimi esponenti del concerto grosso e della sonata da chiesa, e fu un pioniere nella tecnica violinistica.",
+            "Domenico Scarlatti": "Il compositore e clavicembalista italiano Domenico Scarlatti (1685-1757) è famoso soprattutto per le sue 555 sonate per tastiera. La sua musica è caratterizzata da virtuosismi brillanti e un uso innovativo del clavicembalo.",
+            "Dietrich Buxtehude": "Il compositore danese-tedesco Dietrich Buxtehude (c. 1637-1707) è stato un organista e compositore del periodo barocco. Le sue opere per organo e la musica sacra hanno avuto una grande influenza su Johann Sebastian Bach.",
+            "Johann Pachelbel": "Il compositore, organista e insegnante tedesco Johann Pachelbel (1653-1706) è celebre per il suo 'Canone in Re maggiore', uno dei pezzi più riconoscibili e amati di tutta la musica classica.",
+            "Tomaso Albinoni": "Il compositore veneziano Tomaso Albinoni (1671-1751) fu un prolifico autore di opere e musica strumentale. Benché noto al pubblico per l'Adagio in Sol minore (che si ritiene sia stato scritto da Remo Giazotto).",
+            "Jean-Philippe Rameau": "Il compositore e teorico musicale francese Jean-Philippe Rameau (1683-1764) ha scritto opere e balletti considerati tra i capolavori del tardo Barocco francese.",
+            "Wolfgang Amadeus Mozart": "Il compositore, pianista e direttore d'orchestra austriaco Wolfgang Amadeus Mozart (1756-1791) è stato autore di oltre 600 opere ed è riconosciuto come uno dei più grandi musicisti di tutti i tempi.",
+            "Ludwig van Beethoven": "Il compositore e pianista tedesco Ludwig van Beethoven (1770-1827) ha segnato il passaggio dal classicismo al romanticismo con la sua musica. Le sue nove sinfonie sono considerate tra i capolavori assoluti della musica occidentale.",
+            "Joseph Haydn": "Il compositore austriaco Franz Joseph Haydn (1732-1809) è stato una figura centrale del periodo classico. È conosciuto come il 'padre della sinfonia' e del quartetto d'archi.",
+            "Christoph Willibald Gluck": "Il compositore tedesco Christoph Willibald Gluck (1714-1787) è famoso per la sua riforma dell'opera, con cui cercò di riportare il dramma e l'espressione emotiva al centro.",
+            "Luigi Boccherini": "Il compositore e violoncellista italiano Luigi Boccherini (1743-1805) è stato un esponente del Classicismo. È noto per la sua musica da camera, in particolare per i suoi quintetti per chitarra e violoncello, e per il celebre 'Minuetto'.",
+            "Antonio Salieri": "Il compositore italiano Antonio Salieri (1750-1825), rivale di Mozart, fu un musicista di corte a Vienna molto rispettato e un insegnante di successo che formò molti allievi illustri.",
+            "Carl Philipp Emanuel Bach": "Il compositore tedesco Carl Philipp Emanuel Bach (1714-1788), uno dei figli di J.S. Bach, ha svolto un ruolo cruciale nello sviluppo del Classicismo con il suo stile emotivo e imprevedibile.",
+            "Johann Christian Bach": "Il compositore tedesco Johann Christian Bach (1735-1782) fu uno dei figli di J.S. Bach e visse a Londra, dove fu soprannominato il 'Bach di Londra'. La sua musica ha avuto una forte influenza sul giovane Mozart.",
+            "Domenico Cimarosa": "Il compositore italiano Domenico Cimarosa (1749-1801) fu un prolifico autore di opere buffe e serie; la sua opera più famosa è 'Il matrimonio segreto'.",
+            "Muzio Clementi": "Il compositore, pianista e direttore d'orchestra italiano Muzio Clementi (1752-1832) è stato un pioniere nel campo della sonata per pianoforte ed è considerato il 'padre del pianoforte moderno'.",
+            "Piotr Tchaikovsky": "Il compositore russo Piotr Tchaikovsky (1840-1893) ha scritto musica caratterizzata da melodie romantiche e orchestrazioni potenti, spaziando tra balletti, sinfonie e concerti.",
+            "Frédéric Chopin": "Il compositore e pianista polacco Frédéric Chopin (1810-1849) è considerato uno dei più grandi maestri del pianoforte. Ha scritto quasi esclusivamente per questo strumento, creando opere che riflettono la sua sensibilità e il suo patriottismo.",
+            "Johannes Brahms": "Il compositore, pianista e direttore d'orchestra tedesco Johannes Brahms (1833-1897) del Romanticismo è noto per il suo rigoroso approccio formale e la sua musica ricca di emozione, che lo ha reso un 'erede' di Beethoven.",
+            "Richard Wagner": "Il compositore, direttore d'orchestra e teorico tedesco Richard Wagner (1813-1883) è uno dei personaggi più influenti della storia dell'opera, noto per i suoi 'drammi musicali' e l'uso di 'leitmotiv'.",
+            "Giuseppe Verdi": "Il compositore italiano Giuseppe Verdi (1813-1901) del Romanticismo è considerato uno dei più grandi operisti di tutti i tempi. Le sue opere, come 'Aida' e 'La traviata', sono famose per la loro potenza drammatica.",
+            "Franz Liszt": "Il compositore e pianista ungherese Franz Liszt (1811-1886) è stato uno dei più grandi virtuosi del pianoforte di tutti i tempi. La sua musica ha esplorato nuove forme e armonie.",
+            "Franz Schubert": "Il compositore austriaco Franz Schubert (1797-1828) del Romanticismo è noto per la sua prolificità, avendo scritto oltre 600 lieder, nove sinfonie e una vasta gamma di opere da camera e per pianoforte.",
+            "Robert Schumann": "Il compositore, pianista e critico musicale tedesco Robert Schumann (1810-1856) ha scritto musica che riflette il suo temperamento romantico, con composizioni che spesso esplorano stati d'animo e narrazioni interiori.",
+            "Hector Berlioz": "Il compositore, direttore d'orchestra e scrittore francese Hector Berlioz (1803-1869) ha una 'Sinfonia fantastica' che è una pietra miliare della musica a programma, caratterizzata da orchestrazioni innovative e audaci.",
+            "Felix Mendelssohn": "Il compositore, pianista, organista e direttore d'orchestra tedesco Felix Mendelssohn (1809-1847) è ricordato per il suo stile elegante e raffinato, come nella sua 'Sinfonia italiana' o nel 'Sogno di una notte di mezza estate'.",
+            "Giacomo Puccini": "Il compositore italiano Giacomo Puccini (1858-1924) è considerato il più grande operista italiano dopo Verdi, con opere come 'La Bohème' e 'Madama Butterfly' che sono tra le più rappresentate al mondo.",
+            "Antonin Dvorak": "Il compositore ceco Antonin Dvorak (1841-1904) ha spesso incorporato elementi della musica popolare boema nelle sue opere, come nella sua celebre 'Sinfonia dal Nuovo Mondo'.",
+            "Gustav Mahler": "Il compositore e direttore d'orchestra austriaco Gustav Mahler (1860-1911) ha concentrato la sua opera quasi interamente sulle sinfonie, spesso di immense proporzioni e ricche di riferimenti autobiografici e filosofici.",
+            "Richard Strauss": "Il compositore, direttore d'orchestra e pianista tedesco Richard Strauss (1864-1949) ha scritto musica che spazia dal tardo Romanticismo ai primi anni del Novecento, con opere liriche e poemi sinfonici di grande drammaticità.",
+            "Anton Bruckner": "Il compositore e organista austriaco Anton Bruckner (1824-1896) ha basato la sua fama principalmente sulle sue sinfonie, che sono celebri per la loro monumentale scala e per il loro stile grandioso.",
+            "Nino Rota": "Il compositore, pianista e direttore d'orchestra italiano Nino Rota (1911-1979) è famoso in tutto il mondo per le sue colonne sonore, in particolare per i film di Federico Fellini e Francis Ford Coppola, tra cui 'Il Padrino'.",
+            "Claude Debussy": "Il compositore francese Claude Debussy (1862-1918) è considerato il fondatore dell'impressionismo musicale, avendo rivoluzionato l'armonia e la forma, creando sonorità suggestive e evocative.",
+            "Igor Stravinsky": "Il compositore russo naturalizzato statunitense Igor Stravinsky (1882-1971) ha scritto opere che hanno influenzato gran parte del Novecento, con capolavori come 'La sagra della primavera'.",
+            "Maurice Ravel": "Il compositore, pianista e direttore d'orchestra francese Maurice Ravel (1875-1937) è spesso associato all'impressionismo. È noto per la sua precisione formale e l'orchestrazione brillante, come nel suo famoso 'Boléro'.",
+            "Arnold Schoenberg": "Il compositore, teorico musicale e pittore austriaco Arnold Schoenberg (1874-1951) è una delle figure più influenti del XX secolo, noto per lo sviluppo della dodecafonia.",
+            "Béla Bartók": "Il compositore, pianista ed etnomusicologo ungherese Béla Bartók (1881-1945) ha fuso le influenze della tradizione popolare ungherese con le tecniche del modernismo, creando uno stile unico e ritmicamente complesso.",
+            "Dmitri Shostakovich": "Il compositore e pianista sovietico Dmitri Shostakovich (1906-1975) ha scritto opere che riflettono il tormento della vita sotto il regime sovietico, spesso con toni drammatici e satirici.",
+            "Sergej Prokofiev": "Il compositore, pianista e direttore d'orchestra russo Sergej Prokofiev (1891-1953) ha scritto musica caratterizzata da un mix di modernismo, neoclassicismo e lirismo, con opere celebri come 'Pierino e il lupo'.",
+            "Erik Satie": "Il compositore e pianista francese Erik Satie (1866-1925) è noto per il suo stile minimalista e anticonformista, spesso con titoli bizzarri, e ha avuto una grande influenza sulla musica del Novecento.",
+            "Sergej Rachmaninov": "Il compositore, pianista e direttore d'orchestra russo Sergej Rachmaninov (1873-1943) è considerato uno dei più grandi pianisti di tutti i tempi e le sue composizioni sono un perfetto esempio del tardo Romanticismo russo.",
+            "Jean Sibelius": "Il compositore finlandese Jean Sibelius (1865-1957) ha scritto musica spesso ispirata dalla natura e dalla mitologia finlandese, in particolare le sue sette sinfonie.",
+            "George Gershwin": "Il compositore e pianista statunitense George Gershwin (1898-1937) è famoso per aver fuso la musica classica con il jazz, creando opere come 'Rapsodia in blu' e l'opera 'Porgy and Bess'.",
+            "Charles Ives": "Il compositore modernista americano Charles Ives (1874-1954) fu un pioniere nel campo della poliritmia e dell'atonalità e spesso incluse riferimenti alla musica popolare americana nelle sue composizioni.",
+            "Edward Elgar": "Il compositore inglese Edward Elgar (1857-1934) del tardo Romanticismo è noto per le sue opere orchestrali, tra cui le 'Enigma Variations' e la marcia 'Pomp and Circumstance'.",
+            "Benjamin Britten": "Il compositore, direttore d'orchestra e pianista inglese Benjamin Britten (1913-1976) è considerato uno dei più importanti compositori britannici del XX secolo, famoso soprattutto per le sue opere liriche e i cicli di canzoni.",
+            "Aaron Copland": "Il compositore, direttore d'orchestra e insegnante statunitense Aaron Copland (1900-1990) ha scritto musica spesso ispirata al folclore americano, con opere come 'Appalachian Spring' che evocano grandi spazi e paesaggi.",
+        };
+
+        const modal = document.getElementById('biography-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const closeModal = document.getElementById('close-modal');
+        const composerListItems = document.querySelectorAll('li');
+
+        // Funzione per mostrare la modale
+        function showModal(title, text) {
+            modalTitle.textContent = title;
+            modalBody.textContent = text;
+            modal.classList.add('is-visible');
+        }
+
+        // Funzione per nascondere la modale
+        function hideModal() {
+            modal.classList.remove('is-visible');
+        }
+
+        // Aggiungi un ascoltatore di eventi click a ogni elemento della lista
+        composerListItems.forEach(item => {
+            item.addEventListener('click', (event) => {
+                const composerName = event.target.dataset.composer;
+                const biography = composerBiographies[composerName];
+                
+                if (biography) {
+                    showModal(composerName, biography);
+                } else {
+                    showModal(composerName, "Biografia non disponibile per questo compositore. Prova a cercarlo su Wikipedia!");
+                }
+            });
+        });
+
+        // Ascoltatore di eventi per il pulsante di chiusura della modale
+        closeModal.addEventListener('click', hideModal);
+
+        // Chiudi la modale cliccando fuori dal contenuto
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                hideModal();
+            }
+        });
+    </script>
+</body>
+</html>
